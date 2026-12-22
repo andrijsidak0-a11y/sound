@@ -1,0 +1,322 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #0f172a;
+    color: #e2e8f0;
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Header (Flexbox) */
+.header {
+    background-color: rgba(15, 23, 42, 0.95);
+    border-bottom: 1px solid #334155;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #f8fafc;
+}
+
+.logo span {
+    color: #f97316;
+}
+
+.nav {
+    display: flex;
+    gap: 24px;
+}
+
+.nav a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: #f97316;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 60%, #431407 100%);
+    padding: 90px 0;
+    text-align: center;
+    border-bottom: 1px solid #1e293b;
+}
+
+.hero-date {
+    color: #fb923c;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-size: 2.6rem;
+    margin-bottom: 16px;
+    color: #ffffff;
+}
+
+.hero-sub {
+    max-width: 650px;
+    margin: 0 auto 28px;
+    color: #cbd5e1;
+    font-size: 1.1rem;
+}
+
+.btn-primary, .btn-outline {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #f97316;
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: #ea580c;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    border: 2px solid #f97316;
+    color: #fb923c;
+}
+
+.btn-outline:hover {
+    background-color: #f97316;
+    color: #ffffff;
+}
+
+/* Sections */
+.section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2rem;
+    margin-bottom: 36px;
+    color: #f8fafc;
+}
+
+/* Schedule (CSS Grid) */
+.schedule-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.schedule-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.schedule-card h3 {
+    color: #fb923c;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 10px;
+}
+
+.lineup-list {
+    list-style: none;
+}
+
+.lineup-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #334155;
+}
+
+.lineup-list li:last-child {
+    border-bottom: none;
+}
+
+.time {
+    font-weight: 700;
+    color: #38bdf8;
+    min-width: 60px;
+}
+
+.artist {
+    flex: 1;
+    margin-left: 12px;
+    font-weight: 600;
+}
+
+.stage {
+    font-size: 0.85rem;
+    color: #94a3b8;
+}
+
+/* Location (Flexbox) */
+.location-box {
+    display: flex;
+    gap: 28px;
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 28px;
+    align-items: center;
+}
+
+.location-info {
+    flex: 1;
+}
+
+.location-info h3 {
+    color: #f8fafc;
+    margin-bottom: 12px;
+}
+
+.location-info p {
+    margin-bottom: 8px;
+    color: #cbd5e1;
+}
+
+.location-map {
+    flex: 1;
+}
+
+.map-placeholder {
+    background: linear-gradient(135deg, #334155, #1e293b);
+    border: 2px dashed #64748b;
+    border-radius: 10px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.map-pin {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+.map-placeholder span {
+    font-size: 0.9rem;
+    color: #94a3b8;
+}
+
+/* Tickets (CSS Grid) */
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.ticket-card {
+    background-color: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 28px;
+    text-align: center;
+    position: relative;
+}
+
+.ticket-card.featured {
+    border-color: #f97316;
+    transform: translateY(-6px);
+}
+
+.badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #f97316;
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.price {
+    font-size: 2.1rem;
+    font-weight: 800;
+    color: #fb923c;
+    margin: 14px 0;
+}
+
+.ticket-card ul {
+    list-style: none;
+    margin-bottom: 24px;
+    color: #cbd5e1;
+}
+
+.ticket-card ul li {
+    padding: 6px 0;
+}
+
+/* Footer */
+.footer {
+    border-top: 1px solid #334155;
+    padding: 24px 0;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.95rem;
+}
+
+/* Адаптивність (Media Queries) */
+@media (max-width: 900px) {
+    .tickets-grid {
+        grid-template-columns: 1fr;
+    }
+    .schedule-grid {
+        grid-template-columns: 1fr;
+    }
+    .location-box {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        gap: 12px;
+    }
+    .hero h1 {
+        font-size: 1.9rem;
+    }
+    .lineup-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+    .artist {
+        margin-left: 0;
+    }
+}
