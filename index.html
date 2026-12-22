@@ -2,15 +2,23 @@
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LUTSK SOUND FEST 2026 — Афіша фестивалю (JS)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LUTSK SOUND FEST 2026 — Адаптивна афіша фестивалю</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header class="header">
         <div class="container header-inner">
-            <div class="logo">LUTSK <span>SOUND FEST</span></div>
-            <nav class="nav">
+            <a href="#" class="logo">LUTSK <span>SOUND FEST</span></a>
+
+            <button id="burgerBtn" class="burger-btn" type="button"
+                    aria-label="Відкрити меню" aria-expanded="false" aria-controls="mainNav">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav id="mainNav" class="nav">
                 <a href="#schedule">Розклад</a>
                 <a href="#location">Локація</a>
                 <a href="#tickets">Квитки</a>
@@ -52,85 +60,8 @@
                 </div>
             </div>
 
-            <!-- Динамічне додавання виступу через JavaScript -->
             <div class="add-band-box">
                 <h3>Додати власного артиста в лайнап</h3>
                 <form id="addBandForm" class="add-band-form">
-                    <input type="text" id="bandTime" placeholder="Час (напр. 22:00)" required>
-                    <input type="text" id="bandName" placeholder="Назва гурту або DJ" required>
-                    <select id="bandDay">
-                        <option value="day1List">День 1 (22 серпня)</option>
-                        <option value="day2List">День 2 (23 серпня)</option>
-                    </select>
-                    <button type="submit" class="btn-primary">Додати виступ</button>
-                </form>
-            </div>
-        </section>
-
-        <section id="location" class="section">
-            <h2 class="section-title">Карта локації</h2>
-            <div class="location-box">
-                <div class="location-info">
-                    <h3>Центральний парк культури і відпочинку ім. Лесі Українки</h3>
-                    <p><strong>Адреса:</strong> м. Луцьк, вул. Глушець, 1 (вхід з боку Центральної алеї)</p>
-                    <p><strong>Орієнтир:</strong> головна галявина біля амфітеатру та набережної річки Стир.</p>
-                    <p><strong>Зручності:</strong> зона фудкорту, питна вода, велопарковка, укриття поруч.</p>
-                </div>
-                <div class="location-map">
-                    <div class="map-placeholder">
-                        <div class="map-pin">📍</div>
-                        <p>Головна сцена фестивалю</p>
-                        <span>50.7421° N, 25.3175° E</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="tickets" class="section">
-            <h2 class="section-title">Ціни на квитки</h2>
-            <div class="tickets-grid">
-                <div class="ticket-card" data-ticket="Single Day" data-price="350">
-                    <h3>Single Day</h3>
-                    <p class="price">350 грн</p>
-                    <ul>
-                        <li>Вхід на 1 обраний день</li>
-                        <li>Доступ до всіх сцен</li>
-                        <li>Зона фудкорту</li>
-                    </ul>
-                    <button type="button" class="btn-outline select-ticket-btn">Обрати</button>
-                </div>
-                <div class="ticket-card featured" data-ticket="Full Weekend" data-price="600">
-                    <div class="badge">Популярний</div>
-                    <h3>Full Weekend</h3>
-                    <p class="price">600 грн</p>
-                    <ul>
-                        <li>Вхід на обидва дні (22–23 серпня)</li>
-                        <li>Доступ до всіх сцен</li>
-                        <li>Фірмовий браслет фестивалю</li>
-                    </ul>
-                    <button type="button" class="btn-primary select-ticket-btn">Обрати</button>
-                </div>
-                <div class="ticket-card" data-ticket="VIP Lounge" data-price="1200">
-                    <h3>VIP Lounge</h3>
-                    <p class="price">1200 грн</p>
-                    <ul>
-                        <li>Вхід на обидва дні</li>
-                        <li>Окремий оглядовий майданчик</li>
-                        <li>Напій у подарунок + мерч</li>
-                    </ul>
-                    <button type="button" class="btn-outline select-ticket-btn">Обрати</button>
-                </div>
-            </div>
-            <p id="selectedTicketInfo" class="selected-ticket-info">Оберіть тариф квитка, щоб побачити деталі замовлення.</p>
-        </section>
-    </main>
-
-    <footer class="footer">
-        <div class="container">
-            <p>© 2026 LUTSK SOUND FEST. Виконав студент групи 21-ІСТ Сідяк Андрій.</p>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
-</body>
-</html>
+                    <input type="text" id="bandTime" placeholder="Час (напр. 22:00)" aria-label="Час виступу" required>
+                    <input type="text" id="bandName" placeholder="Назва гурту або DJ"
