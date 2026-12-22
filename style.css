@@ -4,35 +4,44 @@
     padding: 0;
 }
 
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
 body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     background-color: #0f172a;
     color: #e2e8f0;
     line-height: 1.6;
+    overflow-x: hidden;
     transition: background-color 0.3s, color 0.3s;
 }
 
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Світла тема */
 body.light-theme {
     background-color: #f8fafc;
     color: #1e293b;
 }
-
 body.light-theme .header {
-    background-color: rgba(255, 255, 255, 0.95);
+    background-color: rgba(255, 255, 255, 0.96);
     border-bottom-color: #cbd5e1;
 }
-
 body.light-theme .logo,
 body.light-theme .section-title,
 body.light-theme .location-info h3 {
     color: #0f172a;
 }
-
 body.light-theme .nav a,
 body.light-theme .location-info p {
     color: #334155;
 }
-
 body.light-theme .schedule-card,
 body.light-theme .location-box,
 body.light-theme .ticket-card,
@@ -40,17 +49,21 @@ body.light-theme .add-band-box {
     background-color: #ffffff;
     border-color: #cbd5e1;
 }
+body.light-theme .burger-btn span {
+    background-color: #0f172a;
+}
 
 .container {
-    width: 90%;
-    max-width: 1100px;
+    width: 92%;
+    max-width: 1140px;
     margin: 0 auto;
 }
 
+/* Шапка та мобільне меню-бургер */
 .header {
-    background-color: rgba(15, 23, 42, 0.95);
+    background-color: rgba(15, 23, 42, 0.96);
     border-bottom: 1px solid #334155;
-    padding: 16px 0;
+    padding: 14px 0;
     position: sticky;
     top: 0;
     z-index: 100;
@@ -60,22 +73,57 @@ body.light-theme .add-band-box {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
 }
 
 .logo {
-    font-size: 1.4rem;
+    font-size: clamp(1.15rem, 2.5vw, 1.45rem);
     font-weight: 800;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
     color: #f8fafc;
+    text-decoration: none;
+    white-space: nowrap;
 }
 
 .logo span {
     color: #f97316;
 }
 
+.burger-btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.burger-btn span {
+    width: 22px;
+    height: 2px;
+    background-color: #f8fafc;
+    border-radius: 2px;
+    transition: transform 0.25s, opacity 0.25s;
+}
+
+.burger-btn.is-open span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+.burger-btn.is-open span:nth-child(2) {
+    opacity: 0;
+}
+.burger-btn.is-open span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 .nav {
     display: flex;
-    gap: 20px;
+    gap: 18px;
     align-items: center;
 }
 
@@ -83,6 +131,10 @@ body.light-theme .add-band-box {
     color: #cbd5e1;
     text-decoration: none;
     font-weight: 500;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 8px;
 }
 
 .nav a:hover {
@@ -90,18 +142,21 @@ body.light-theme .add-band-box {
 }
 
 .theme-btn {
-    padding: 8px 14px;
+    min-height: 44px;
+    padding: 10px 16px;
     border-radius: 8px;
     border: 1px solid #f97316;
     background: transparent;
     color: #fb923c;
     cursor: pointer;
     font-weight: 600;
+    font-size: 0.95rem;
 }
 
+/* Hero */
 .hero {
     background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 60%, #431407 100%);
-    padding: 80px 0;
+    padding: clamp(48px, 8vw, 88px) 0;
     text-align: center;
 }
 
@@ -109,10 +164,12 @@ body.light-theme .add-band-box {
     color: #fb923c;
     font-weight: 600;
     margin-bottom: 12px;
+    font-size: 1rem;
 }
 
 .hero h1 {
-    font-size: 2.5rem;
+    font-size: clamp(1.7rem, 4.5vw, 2.7rem);
+    line-height: 1.2;
     margin-bottom: 16px;
     color: #ffffff;
 }
@@ -121,11 +178,16 @@ body.light-theme .add-band-box {
     max-width: 650px;
     margin: 0 auto 28px;
     color: #cbd5e1;
+    font-size: 1rem;
 }
 
 .btn-primary, .btn-outline {
-    display: inline-block;
-    padding: 10px 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 24px;
     border-radius: 8px;
     text-decoration: none;
     font-weight: 600;
@@ -146,16 +208,17 @@ body.light-theme .add-band-box {
 }
 
 .section {
-    padding: 50px 0;
+    padding: clamp(32px, 5vw, 56px) 0;
 }
 
 .section-title {
     text-align: center;
-    font-size: 2rem;
-    margin-bottom: 30px;
+    font-size: clamp(1.5rem, 3.2vw, 2rem);
+    margin-bottom: 28px;
     color: #f8fafc;
 }
 
+/* Розклад (Grid) */
 .schedule-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -166,7 +229,7 @@ body.light-theme .add-band-box {
     background-color: #1e293b;
     border: 1px solid #334155;
     border-radius: 12px;
-    padding: 24px;
+    padding: clamp(16px, 3vw, 24px);
 }
 
 .schedule-card h3, .add-band-box h3 {
@@ -181,14 +244,17 @@ body.light-theme .add-band-box {
 .lineup-list li {
     display: flex;
     justify-content: space-between;
-    padding: 10px 0;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0;
     border-bottom: 1px dashed #334155;
 }
 
-.time { font-weight: 700; color: #38bdf8; min-width: 60px; }
-.artist { flex: 1; margin-left: 12px; font-weight: 600; }
-.stage { font-size: 0.85rem; color: #94a3b8; }
+.time { font-weight: 700; color: #38bdf8; min-width: 56px; }
+.artist { flex: 1; font-weight: 600; }
+.stage { font-size: 0.9rem; color: #94a3b8; text-align: right; }
 
+/* Форма */
 .add-band-box {
     margin-top: 24px;
 }
@@ -200,33 +266,47 @@ body.light-theme .add-band-box {
 }
 
 .add-band-form input, .add-band-form select {
+    min-height: 44px;
     padding: 10px 14px;
     border-radius: 8px;
     border: 1px solid #475569;
     background-color: #0f172a;
     color: #f8fafc;
-    flex: 1;
-    min-width: 160px;
+    font-size: 1rem;
+    flex: 1 1 180px;
 }
 
+/* Локація та адаптивна карта */
 .location-box {
     display: flex;
     gap: 24px;
     align-items: center;
 }
 
-.location-info, .location-map { flex: 1; }
-.map-placeholder {
-    background: linear-gradient(135deg, #334155, #1e293b);
-    border: 2px dashed #64748b;
-    border-radius: 10px;
-    padding: 36px 20px;
-    text-align: center;
+.location-info, .location-map {
+    flex: 1;
+    width: 100%;
 }
 
+.map-responsive {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #475569;
+}
+
+.map-responsive iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* Квитки */
 .tickets-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
     gap: 24px;
 }
 
@@ -274,9 +354,77 @@ body.light-theme .add-band-box {
     padding: 20px 0;
     text-align: center;
     color: #94a3b8;
+    font-size: 0.95rem;
 }
 
-@media (max-width: 900px) {
-    .schedule-grid, .tickets-grid { grid-template-columns: 1fr; }
-    .location-box { flex-direction: column; }
+/* ===================================================
+   ТОЧКА ПЕРЕЛОМУ 1: Планшет (768px – 1023px)
+   =================================================== */
+@media (max-width: 1023px) {
+    .location-box {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .tickets-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ===================================================
+   ТОЧКА ПЕРЕЛОМУ 2: Смартфон (до 767px)
+   =================================================== */
+@media (max-width: 767px) {
+    .burger-btn {
+        display: flex;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: #0f172a;
+        border-bottom: 1px solid #334155;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding: 16px;
+    }
+
+    body.light-theme .nav {
+        background-color: #ffffff;
+        border-bottom-color: #cbd5e1;
+    }
+
+    .nav.is-open {
+        display: flex;
+    }
+
+    .nav a, .theme-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .schedule-grid,
+    .tickets-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lineup-list li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .stage {
+        text-align: left;
+    }
+
+    .add-band-form input,
+    .add-band-form select,
+    .add-band-form button {
+        flex: 1 1 100%;
+        width: 100%;
+    }
 }
